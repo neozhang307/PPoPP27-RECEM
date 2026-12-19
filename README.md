@@ -104,3 +104,7 @@ registers is not measured.
 ## Citation
 
 Pushing the Stencil Frontier with Repurposed Tensor Memory. PPoPP 2027.
+
+## License
+
+MIT. See `LICENSE`.
