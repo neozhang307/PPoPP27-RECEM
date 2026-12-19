@@ -1,0 +1,38 @@
+# build products
+build/
+*.o
+*.obj
+*.so
+*.a
+*.cubin
+*.ptx
+*.sass
+*.sass.gz
+*.sass.full
+*.elf.txt
+
+# logs and profiler reports
+logs/
+*.log
+ptxas_*.log
+*.ncu-rep
+*.nsys-rep
+*.report
+
+# measurement output
+bench/results/
+results/
+*.stdout
+*.stderr
+*.err
+*.out
+*.clk
+ledger*.tsv
+
+# python
+__pycache__/
+*.pyc
+
+# editors, OS
+*~
+.DS_Store

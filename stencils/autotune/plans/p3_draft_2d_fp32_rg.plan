@@ -1,0 +1,25 @@
+# Phase 1 and phase 2 spaces merged (draft).
+# Trees: 2dstar, 2dbox. Precision: FP32. Backends: REG.
+TREE   2dstar 2dbox
+DTYPE  0
+DOMAIN 16384x16384
+
+AXIS rad       1 2 3 4
+AXIS T         2 3 4 6 8
+AXIS rtx       4 8 16
+AXIS rty       2 4 8 16
+AXIS lead      auto
+AXIS yseg      128 256 512
+AXIS buf       rg
+
+AXIS nwarp     4 8 12 16
+AXIS opform    0 1 2
+
+AXIS sched     SER
+AXIS mincta    2
+AXIS pipeline_unroll 1
+
+AXIS@2dstar    nwarp 1 4 8 12 16
+AXIS@2dbox     opform 0 4
+AXIS@2dstar    rad 1
+AXIS@2dstar    T 2 3 4 6 8 9 10 11 12 13 14 15 16

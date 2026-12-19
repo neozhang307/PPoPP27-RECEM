@@ -1,0 +1,19 @@
+# Small example grid.
+# Trees: 3dstar. Precision: FP64. Backends: REG, TMEM.
+TREE   3dstar
+DTYPE  1
+DOMAIN 512x512x512
+
+AXIS rad       1 2 3 4
+AXIS T         2 4
+AXIS nwarp     4 8
+AXIS rtx       2
+AXIS rty       f+0 4 8
+AXIS rtz       f+1
+AXIS lead      auto
+AXIS buf       rg tm
+AXIS sched     SER
+AXIS opform    2
+AXIS mincta    1
+AXIS ring_pack 0
+AXIS pipeline_unroll 0

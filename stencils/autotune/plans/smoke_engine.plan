@@ -1,0 +1,26 @@
+# Smoke test of the search scripts.
+# Trees: 3dstar, 3dbox, 3dpoisson, 2dstar. Precision: FP32. Backends: REG, TMEM.
+TREE   3dstar 3dbox 3dpoisson 2dstar
+DTYPE  0
+DOMAIN 512x512x512
+DOMAIN@2dstar 16384x16384
+
+AXIS rad       1
+AXIS T         2
+AXIS nwarp     4
+AXIS rtx       2
+AXIS rty       4
+AXIS rtz       f+1
+AXIS lead      auto
+AXIS yseg      256
+AXIS buf       rg tm
+AXIS sched     SER FUL
+AXIS opform    2
+AXIS mincta    2
+AXIS ring_pack 0
+AXIS tm_seg    0 1
+
+AXIS@3dbox     opform 0 4
+AXIS@3dpoisson opform 0 4
+AXIS@2dbox     opform 0 4
+AXIS@2dstar    tm_seg NONE

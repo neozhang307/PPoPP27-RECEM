@@ -1,0 +1,26 @@
+# Phase 1 and phase 2 spaces merged (draft).
+# Trees: 3dstar, 3dbox, 3dpoisson. Precision: FP32. Backends: REG.
+TREE   3dstar 3dbox 3dpoisson
+DTYPE  0
+DOMAIN 512x512x512
+
+AXIS rad       1 2 3 4
+AXIS T         2 3 4 5 6 8
+AXIS rtx       1 2 4
+AXIS rty       f+0 f+1 4 8
+AXIS rtz       f+0 f+1 f+2 f+3
+AXIS lead      auto
+AXIS buf       rg
+
+AXIS nwarp     4 8 12 16
+AXIS opform    0 1 2
+AXIS zseg      123
+
+AXIS sched     SER
+AXIS mincta    1
+AXIS pipeline_unroll 0
+
+AXIS@3dbox     rad 1 2
+AXIS@3dpoisson rad 1
+AXIS@3dbox     opform 0 4
+AXIS@3dpoisson opform 0 4

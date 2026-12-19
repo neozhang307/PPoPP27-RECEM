@@ -1,0 +1,25 @@
+# Phase 2 extension, larger RTZ.
+# Trees: 3dstar, 3dpoisson. Precision: FP32. Backends: REG.
+TREE   3dstar 3dpoisson
+DTYPE  0
+DOMAIN 512x512x512
+
+AXIS rtz       9 10 11 12
+AXIS lead      auto
+
+AXIS rad       2
+AXIS T         2
+AXIS nwarp     12
+AXIS rtx       2
+AXIS rty       3
+AXIS zseg      123
+AXIS buf       rg
+AXIS opform    0 1 2
+AXIS sched     SER
+AXIS mincta    1
+AXIS pipeline_unroll 0
+
+AXIS@3dpoisson rad 1
+AXIS@3dpoisson rty 4
+AXIS@3dpoisson rtz 5 6 7 8
+AXIS@3dpoisson opform 0 4

@@ -1,0 +1,20 @@
+# Phase 2 extension, temporal depth up to 16.
+# Trees: 2dstar (rad 1). Precision: FP32. Backends: REG.
+TREE   2dstar
+DTYPE  0
+DOMAIN 16384x16384
+
+AXIS T         9 10 11 12 13 14 15 16
+
+AXIS rad       1
+AXIS rtx       4 8
+AXIS rty       2 4
+AXIS lead      auto
+AXIS yseg      128 256
+AXIS buf       rg
+
+AXIS nwarp     1 4
+AXIS opform    0 1 2
+AXIS sched     SER
+AXIS mincta    2
+AXIS pipeline_unroll 1

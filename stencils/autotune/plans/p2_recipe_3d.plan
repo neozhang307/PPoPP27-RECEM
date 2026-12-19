@@ -1,0 +1,30 @@
+# Phase 2, the remaining parameters at the tile shapes kept from phase 1.
+# Trees: 3dstar, 3dbox, 3dpoisson. Precision: FP32 and FP64. Backends: REG, SMEM, TMEM.
+TREE   3dstar 3dbox 3dpoisson
+DTYPE  0 1
+DOMAIN 512x512x512
+
+AXIS rad       1 2 3 4
+AXIS T         2 4 6 8
+AXIS nwarp     8
+AXIS rtx       2
+AXIS rty       4
+AXIS rtz       f+1
+AXIS lead      auto
+AXIS buf       rg sm tm
+
+AXIS sched     SER BAT SERX FUL
+AXIS opform    0 1 2
+AXIS zseg      64 123 256
+AXIS tm_seg    0 1
+AXIS mincta    1 2
+AXIS pipeline_unroll 1 0
+
+AXIS@3dbox     rad 1 2
+AXIS@3dpoisson rad 1
+AXIS@3dbox     opform 0 4
+AXIS@3dpoisson opform 0 4
+AXIS@3dbox     tm_seg NONE
+AXIS@3dstar    tm_seg NONE
+AXIS@3dbox     ring_pack NONE
+AXIS@3dpoisson ring_pack NONE

@@ -1,0 +1,24 @@
+# Phase 2, the remaining parameters at the tile shapes kept from phase 1.
+# Trees: 2dbox. Precision: FP32 and FP64. Backends: REG, SMEM, TMEM.
+TREE   2dbox
+DTYPE  0 1
+DOMAIN 16384x16384
+
+AXIS rad       1 2 3 4
+AXIS T         2 4 6 8
+AXIS nwarp     8
+AXIS rtx       8
+AXIS rty       8
+AXIS lead      auto
+AXIS yseg      256
+AXIS buf       rg sm tm
+
+AXIS sched     SER BAT SERX FUL
+AXIS opform    0 1 2
+AXIS mincta    1 2
+AXIS pipeline_unroll 1 0
+AXIS casc_park NONE
+AXIS xcomm     0
+
+AXIS@2dbox  opform    0 4
+AXIS@2dbox  xcomm     NONE
