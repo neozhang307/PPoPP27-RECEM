@@ -17,7 +17,7 @@ BIN="$DIR/build/smem_throughput"
 NCU=${NCU:-$(ls /opt/nvidia/hpc_sdk/Linux_$(uname -m)/26.3/compilers/bin/ncu \
                 /shared/software/hpc_sdk/Linux_$(uname -m)/26.3/compilers/bin/ncu 2>/dev/null | head -1)}
 OUT="${1:-$DIR/../../../bench/results/smem_throughput}"
-NSM=${NSM:-152}
+NSM=${NSM:-148}
 RA=20; RB=60
 mkdir -p "$OUT"
 CSV="$OUT/counts_gate_smem.csv"; LOG="$OUT/counts_gate_smem.log"

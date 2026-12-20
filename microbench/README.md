@@ -30,3 +30,9 @@ Every benchmark comes with two checks:
 
 They are needed because the compiler can remove repeated accesses to the same address. The
 results stay correct, but fewer instructions run than the result assumes.
+
+The count checks look for `ncu` in two fixed locations of the NVIDIA HPC SDK 26.3. To use
+another `ncu`, set `NCU=<path to ncu>` for the `gate_effective_count*` scripts and
+`NCU_BIN=<path to ncu>` for `tmem/throughput/measure_sweep_ldst.sh`, which runs its count check
+for every row. `SKIP_NCU=1` makes that sweep skip the check. The README of each directory
+shows the arguments of its scripts.

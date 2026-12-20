@@ -10,4 +10,7 @@ make audit                            # SASS check
 ./gate_effective_count.sh [outdir]    # executed-count check, needs ncu
 ```
 
+The count check looks for `ncu` in two fixed locations of the NVIDIA HPC SDK 26.3; set
+`NCU=<path to ncu>` to use another one.
+
 The shuffle latency is measured by `../../tmem/latency`.

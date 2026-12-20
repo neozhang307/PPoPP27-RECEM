@@ -12,7 +12,7 @@ if [ -n "${RECEM_REQUIRE_GPU:-}" ] && [ "$RECEM_REQUIRE_GPU" != "$CUDA_VISIBLE_D
 fi
 DEV="$CUDA_VISIBLE_DEVICES"
 NCU=${NCU:-$(ls /opt/nvidia/hpc_sdk/Linux_$(uname -m)/26.3/compilers/bin/ncu /shared/software/hpc_sdk/Linux_$(uname -m)/26.3/compilers/bin/ncu 2>/dev/null | head -1)}
-BIN="$(dirname "$0")/build/shiftmat"
+BIN="$(dirname "$0")/build/shift_latency"
 OUT="${1:?outdir}"; mkdir -p "$OUT"
 RA=1000; RB=3000; MULT=$(( 4*(RB-RA) ))
 CSV="$OUT/counts_gate.csv"; LOG="$OUT/counts_gate.log"
