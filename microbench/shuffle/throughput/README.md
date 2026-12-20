@@ -1,7 +1,7 @@
 # microbench/shuffle/throughput
 
 Warp shuffle throughput in shuffles per cycle per SM, for 1, 2, 4 and 8 warps per SM and
-4, 8, 16 and 32 independent chains per thread.
+1, 2, 4, 8, 16 and 32 independent chains per thread.
 
 ```bash
 make SM_ARCH=100                      # B200/GB200; the default 103 is B300

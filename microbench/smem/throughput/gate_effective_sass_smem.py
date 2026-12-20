@@ -155,7 +155,7 @@ def main():
     args = [a for a in sys.argv[1:] if not a.startswith("-")]
     verbose = "-v" in sys.argv
     path = args[0] if args else "build/smem_throughput.sass"
-    expect = int(args[1]) if len(args) > 1 else 225
+    expect = int(args[1]) if len(args) > 1 else 265
     funcs = parse(path)
     kernels = {n: i for n, i in funcs.items() if NAME_RE.search(n)}
 

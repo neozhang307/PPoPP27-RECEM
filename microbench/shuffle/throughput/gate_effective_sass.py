@@ -3,14 +3,14 @@
 import re
 import sys
 
-EXPECTED_C = [4, 8, 16, 32]
+EXPECTED_C = [1, 2, 4, 8, 16, 32]
 MIN_SLOTS = 8
 
 ins_re = re.compile(r"/\*([0-9a-f]+)\*/\s+(@!?U?P\d+\s+)?([A-Z0-9@._]+)([^;]*);")
 shfl_re = re.compile(
     r"SHFL\.IDX\s+(?:U?P[T\d]+)\s*,\s*(R\d+|RZ)\s*,\s*(R\d+|RZ)\s*,\s*([^,]+)\s*,\s*(.+)")
 fun_re = re.compile(r"\t\tFunction : (\S+)")
-bra_re = re.compile(r"BRA\s+(?:`?\(?\.?L?[\w.]*\)?\s*)?(0x[0-9a-f]+)")
+bra_re = re.compile(r"BRA(?:\.U)?\s+(?:!?UP\d+,\s*)?(?:`?\(?\.?L?[\w.]*\)?\s*)?(0x[0-9a-f]+)")
 
 MEM_FP_BAD = re.compile(
     r"^(LD|ST|ATOM|RED|MEMBAR|FADD|FMUL|FFMA|FSEL|FSETP|MUFU|HADD|HMUL|HFMA|"
