@@ -15,6 +15,9 @@ make voids               # probes of the TMEM limits, see below
 `make` builds the test configurations of the Makefile into `build/`. The top-level README
 shows how to build a single configuration with nvcc.
 
+`SM_ARCH` defaults to `100a` (GB200) in this directory, and every `make` without it builds for
+GB200, including `make gate`. On B300, run `export SM_ARCH=103a` first.
+
 `make voids` compiles seven probe configurations and prints one line for each:
 
 - the start of the `static_assert` message that refuses it at compile time, or

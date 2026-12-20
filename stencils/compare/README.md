@@ -29,9 +29,10 @@ make regs                         # registers and spill bytes
 ./build/c_3dstar_default
 ./build/c_2dstar_default 16384 16384 --tsv=compare.tsv --die-label=gpu0
 
-make SM_ARCH=103a CFG_NAME=r2t2 CFG_FLAGS="-DRECEM_RAD=2 -DRECEM_T=2 -DRECEM_RTZ=6" pair_3dstar
+make SM_ARCH=103a CFG_NAME=r2t2 CFG_FLAGS="-DRECEM_RAD=2 -DRECEM_T=2 -DRECEM_RTY=4 -DRECEM_RTZ=6" pair_3dstar
 ```
 
+`SM_ARCH` defaults to `103a` (B300) in this directory; use `SM_ARCH=100a` for B200/GB200.
 `configs/commands.sh` prints these commands for the configurations of the paper.
 
 With `--tsv`, each run appends one row: the time of every sample, the median and the spread,

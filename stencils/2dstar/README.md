@@ -13,6 +13,10 @@ make voids               # configurations that are not used, and why
 make champions           # the best REG and TMEM configurations of this tree
 ```
 
+`SM_ARCH` defaults to `100a` (GB200) in this directory, and every `make` without it builds for
+GB200, including the builds that `gate_correctness_full.sh` starts. On B300, run
+`export SM_ARCH=103a` first.
+
 `make voids` prints one line per configuration. All but one are refused at compile time by a
 `static_assert` or an `#error`. The line starting with `VOID-R` is a configuration that
 compiles but spills registers; it is recorded and not used.

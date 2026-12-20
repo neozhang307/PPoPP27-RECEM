@@ -27,9 +27,16 @@ or in shared memory (SMEM).
 - A C++17 host compiler with OpenMP, bash and Python 3.
 
 Code that uses `tcgen05` is compiled with the long form
-`-gencode arch=compute_100a,code=sm_100a`. The short form `-arch=sm_100a` does not work.
+`-gencode arch=compute_100a,code=sm_100a` (`compute_103a,code=sm_103a` for B300). The short
+form `-arch=sm_100a` does not work.
 
-The Makefiles read the toolkit path from `CUDA_HOME` and the target from `SM_ARCH`.
+The Makefiles read the toolkit path from `CUDA_HOME` and the target from `SM_ARCH`. The default
+target is `100a` (GB200) in the five stencil directories and `103a` (B300) in
+`stencils/compare` and in `microbench/`, where `shuffle/throughput` takes `100` or `103`
+without the `a`. On B300, run `export SM_ARCH=103a` before working in a stencil directory, so
+that every build there targets B300, also the builds that `make gate` and some test scripts
+start. The search in `stencils/autotune` reads its target from `RECEM_SM_ARCH` instead, which
+also defaults to `100a`.
 
 ## Build and run
 

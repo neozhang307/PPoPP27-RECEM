@@ -13,6 +13,10 @@ make sass                # SASS listings
 make voids               # configurations that are not used, and why
 ```
 
+`SM_ARCH` defaults to `100a` (GB200) in this directory, and every `make` without it builds for
+GB200, including the builds that `gate_correctness_full.sh` starts. On B300, run
+`export SM_ARCH=103a` first.
+
 `make voids` prints one line per configuration. The `VOID-A` and `VOID-E` lines are refused at
 compile time by a `static_assert` or an `#error`. The `COMPILE-ONLY` line must compile. The
 `VOID-R` lines compile; they are listed with their registers and spill bytes and are not

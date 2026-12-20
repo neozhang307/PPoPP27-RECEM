@@ -14,6 +14,7 @@ schedule.
 
 ```bash
 export CUDA_HOME=/path/to/cuda
+export RECEM_SM_ARCH=103a    # B300; the default is 100a (B200/GB200)
 ./bruteforce/campaign.sh plans/p1_geometry_3d_fp32.plan <outdir> "0" 48   # GPUs, parallel compiles
 ./bruteforce/stage_a_legality.sh <plan-file> <outdir> [parallel]          # stage A only
 ./bruteforce/stage_b_bench.sh <outdir> "0 1" 48                           # stage B on a finished stage A
@@ -22,6 +23,10 @@ export CUDA_HOME=/path/to/cuda
 ```
 
 Both stages resume from their output files when they are started again.
+
+Both stages compile for the target in `RECEM_SM_ARCH`, not for the `SM_ARCH` of the Makefiles.
+It defaults to `100a`, so on B300 set it to `103a` before a search. The first lines that
+`campaign.sh` prints show the target it uses.
 
 ## Plan files
 

@@ -13,6 +13,10 @@ make sass                # SASS listings
 make voids               # configurations that must be refused at compile time
 ```
 
+`SM_ARCH` defaults to `100a` (GB200) in this directory, and every `make` without it builds for
+GB200, including the builds that `gate_correctness_full.sh` starts. On B300, run
+`export SM_ARCH=103a` first.
+
 ## Run
 
 ```bash
