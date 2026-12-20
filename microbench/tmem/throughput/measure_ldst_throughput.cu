@@ -644,10 +644,10 @@ static bool g_num=false;
 #define BUDGET(LW) ( (65536/((LW)*32)>255?255:65536/((LW)*32)) - 48 )
 #define FITS(NREG,DEPTH,LW) ( (NREG)*(DEPTH) <= BUDGET(LW) )
 
-template <int CFG,int DEPTH,int OP,int PLACE,int NSEL,int LAUNCH>
+template <int CFG,int DEPTH,int OP,int PLACE,int NSEL,int LAUNCH,bool V3>
 static void emit(){
   if constexpr(FITS(Cfg<CFG>::NREG,DEPTH,LAUNCH)){
-    if(g_v3){
+    if constexpr(V3){
       if(g_cmd==C_CONFIG){
         t_configure<CFG,DEPTH,OP,PLACE,NSEL,LAUNCH,true>();
         t_configure<CFG,DEPTH,OP,PLACE,NSEL,LAUNCH,true,true>();
@@ -661,16 +661,16 @@ static void emit(){
           case C_NCU: ncu_one<CFG,DEPTH,OP,PLACE,NSEL,LAUNCH,true>(g_iters,*g_b); break;
         }
       }
-      return;
-    }
-    if(g_cmd==C_CONFIG){ t_configure<CFG,DEPTH,OP,PLACE,NSEL,LAUNCH>(); return; }
-    if(g_cfg==CFG&&g_d==DEPTH&&g_op==OP&&g_place==PLACE&&g_nsel==NSEL){
-      g_found=true;
-      switch(g_cmd){
-        case C_RUN: g_res=run_one<CFG,DEPTH,OP,PLACE,NSEL,LAUNCH>(g_iters,g_reps,*g_b,&g_regs); break;
-        case C_CAL: g_res=run_one<CFG,DEPTH,OP,PLACE,NSEL,LAUNCH>(g_iters,3,*g_b,&g_regs); break;
-        case C_VERIFY: g_ok=verify_one<CFG,DEPTH,OP,PLACE,NSEL,LAUNCH>(*g_b); break;
-        case C_NCU: ncu_one<CFG,DEPTH,OP,PLACE,NSEL,LAUNCH>(g_iters,*g_b); break;
+    } else {
+      if(g_cmd==C_CONFIG){ t_configure<CFG,DEPTH,OP,PLACE,NSEL,LAUNCH>(); return; }
+      if(g_cfg==CFG&&g_d==DEPTH&&g_op==OP&&g_place==PLACE&&g_nsel==NSEL){
+        g_found=true;
+        switch(g_cmd){
+          case C_RUN: g_res=run_one<CFG,DEPTH,OP,PLACE,NSEL,LAUNCH>(g_iters,g_reps,*g_b,&g_regs); break;
+          case C_CAL: g_res=run_one<CFG,DEPTH,OP,PLACE,NSEL,LAUNCH>(g_iters,3,*g_b,&g_regs); break;
+          case C_VERIFY: g_ok=verify_one<CFG,DEPTH,OP,PLACE,NSEL,LAUNCH>(*g_b); break;
+          case C_NCU: ncu_one<CFG,DEPTH,OP,PLACE,NSEL,LAUNCH>(g_iters,*g_b); break;
+        }
       }
     }
   } else {
@@ -729,14 +729,15 @@ static void emit(){
   NUM_CFG(E,L12) NUM_CFG(E,L13) NUM_CFG(E,L14) \
   NUM_CFG(E,L15) NUM_CFG(E,L16) NUM_CFG(E,L17) NUM_CFG(E,L18) NUM_CFG(E,L19) \
   NUM_CFG(E,L20) NUM_CFG(E,L21) NUM_CFG(E,L22)
-#define EMIT_CALL(CFG,DEPTH,OP,PLACE,NSEL,LAUNCH) emit<CFG,DEPTH,OP,PLACE,NSEL,LAUNCH>();
+#define EMIT_CALL(CFG,DEPTH,OP,PLACE,NSEL,LAUNCH) emit<CFG,DEPTH,OP,PLACE,NSEL,LAUNCH,false>();
+#define EMIT_CALL_V3(CFG,DEPTH,OP,PLACE,NSEL,LAUNCH) emit<CFG,DEPTH,OP,PLACE,NSEL,LAUNCH,true>();
 static void configure_all(){ g_cmd=C_CONFIG;
   g_v3=false; VISIT_V2(EMIT_CALL)
-  g_v3=true;  VISIT_V3(EMIT_CALL)
-  g_v3=true;  VISIT_NUM(EMIT_CALL) }
+  g_v3=true;  VISIT_V3(EMIT_CALL_V3)
+  g_v3=true;  VISIT_NUM(EMIT_CALL_V3) }
 static void dispatch(){ g_found=false; g_pruned=false;
-  if(g_num){ VISIT_NUM(EMIT_CALL); return; }
-  if(g_v3){ VISIT_V3(EMIT_CALL) } else { VISIT_V2(EMIT_CALL) } }
+  if(g_num){ VISIT_NUM(EMIT_CALL_V3); return; }
+  if(g_v3){ VISIT_V3(EMIT_CALL_V3) } else { VISIT_V2(EMIT_CALL) } }
 
 static void parse5(char** a){ g_cfg=atoi(a[2]); g_d=atoi(a[3]); g_op=atoi(a[4]);
   g_place=atoi(a[5]); g_nsel=atoi(a[6]); g_launch=atoi(a[7]); }
