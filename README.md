@@ -97,7 +97,9 @@ commands of one of them. See `configs/README.md`.
 
 Every tree has `gate_correctness_full.sh`. It runs the test configurations of the tree over
 several domain sizes, input seeds and coefficient sets against the FP64 CPU reference.
-`make voids` checks that illegal configurations are refused at compile time, and `make regs`
+`make voids` compiles configurations that are not used and prints one line for each: the
+`static_assert` or `#error` that refuses it at compile time or, for one that compiles, its
+register count and spill bytes. The README of each tree says which lines to expect. `make regs`
 prints the register count and the spill bytes of every binary. A configuration that spills
 registers is not measured.
 

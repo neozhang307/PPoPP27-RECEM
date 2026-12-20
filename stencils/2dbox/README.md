@@ -33,6 +33,27 @@ time, and the window a thread holds is `2*RECEM_RAD + RECEM_RTY` rows. `RECEM_T`
 make audit                       # SASS checks (gate_effective_sass.sh), no GPU
 ```
 
+## Known issue: one test result depends on the GPU
+
+`gate_correctness_full.sh` runs 723 cases. On some GPUs exactly one of them fails,
+`H/PARKALIAS_sm_singlewarp_vacuous`. The summary line then shows `FAIL=1`, `FAILED CASES:`
+names only this case, the result is `*** BATTERY RED ***`, and `make gate` reports an error.
+
+The case runs a test-only build with a deliberate defect,
+`p9_n4_x8y8_t3_sm_ser_o0_L0_m2_PARKALIAS` (`-DRECEM_PARK_ALIAS=1`, SMEM backend). Each warp
+normally keeps its inactive state in its own part of shared memory. The defect removes the
+per-warp offset, so all four warps write to the same part. Four other cases run this build on
+domains that span several warps and expect it to fail; it fails there on every GPU. This case
+runs it on a 13x13 domain, where only one warp holds data and the other three write zeros, and
+expects it to pass. Whether it passes depends on which warp writes last. That order is decided
+by the scheduling on the GPU, not by the arithmetic. On four GPUs of the same model, two passed
+(max_rel_err 1.740e-07) and two failed (max_rel_err 6.315e-01, 28 points), each with the same
+result on every run.
+
+A failure of this case alone does not concern the kernels: no production kernel is involved,
+and every other case gives the same result on every GPU. Any other failing case, or `FAIL`
+greater than 1, is a real failure.
+
 ## Timing scripts
 
 ```bash

@@ -9,9 +9,13 @@ export CUDA_HOME=/path/to/cuda
 make SM_ARCH=100a        # GB200; SM_ARCH=103a for B300
 make regs                # registers and spill bytes of every binary
 make sass                # SASS listings
-make voids               # configurations that must be refused at compile time
+make voids               # configurations that are not used, and why
 make champions           # the best REG and TMEM configurations of this tree
 ```
+
+`make voids` prints one line per configuration. All but one are refused at compile time by a
+`static_assert` or an `#error`. The line starting with `VOID-R` is a configuration that
+compiles but spills registers; it is recorded and not used.
 
 ## Run
 
